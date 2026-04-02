@@ -1,0 +1,4 @@
+# Явно используем Docker — иначе Railpack не находит стек и падает с «Error creating build plan»
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
