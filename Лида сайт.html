@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lidiya Borisenko — Strategy & Financial Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --white: #ffffff;
+            --off-white: #fdfbfa;
+            --pink-50: #fef2f4;
+            --pink-100: #fde6ea;
+            --pink-200: #f9c4ce;
+            --pink-300: #f5a3b5;
+            --pink-400: #ef7a96;
+            --pink-500: #e54d73;
+            --pink-600: #d42a5a;
+            --blush: #f8e8ec;
+            --rose: #e8c4cc;
+            --text-dark: #1a1a2e;
+            --text-medium: #4a4a5a;
+            --text-light: #7a7a8a;
+            --border: #f0e8eb;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+        nav.scrolled { box-shadow: 0 2px 30px rgba(0,0,0,0.06); }
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: var(--pink-500); }
+        .nav-cta {
+            background: var(--pink-500);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: background 0.25s, transform 0.2s !important;
+        }
+        .nav-cta:hover { background: var(--pink-600) !important; transform: translateY(-1px); }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 72px;
+            background: linear-gradient(160deg, var(--white) 0%, var(--pink-50) 50%, var(--blush) 100%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--pink-100) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content { max-width: 560px; }
+        .hero-badge {
+            display: inline-block;
+            background: var(--pink-100);
+            color: var(--pink-600);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+        .hero h1 span {
+            display: block;
+            color: var(--pink-500);
+            font-style: italic;
+            font-weight: 400;
+        }
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pink-500);
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--pink-600); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(229, 77, 115, 0.3); }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text-dark);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--pink-300); color: var(--pink-500); }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+            position: relative;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--pink-200), var(--pink-100), transparent);
+            z-index: -1;
+        }
+        .hero-card-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--pink-50);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .hero-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+        .hero-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--pink-500);
+        }
+        .hero-stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ── SECTION COMMONS ── */
+        section { padding: 140px 0; }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--pink-500);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* ── SVG ICON HELPER ── */
+        .icon-sm {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--pink-400);
+        }
+
+        /* ── ABOUT ── */
+        .about { background: var(--white); }
+        .about .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+        .about-tag {
+            background: var(--pink-50);
+            color: var(--pink-600);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--pink-100);
+        }
+        .about-quote {
+            background: var(--pink-50);
+            border-radius: 24px;
+            padding: 44px;
+            position: relative;
+        }
+        .about-quote::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--pink-200);
+            position: absolute;
+            top: 16px;
+            left: 32px;
+            line-height: 1;
+        }
+        .about-quote blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            line-height: 1.7;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+        }
+        .about-quote cite {
+            display: block;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-style: normal;
+            color: var(--text-light);
+        }
+
+        /* ── SERVICES ── */
+        .services { background: var(--off-white); }
+        .services-header { text-align: center; margin-bottom: 72px; }
+        .services-header .section-desc { margin: 0 auto; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 32px;
+            border: 1px solid var(--border);
+            transition: all 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink-400), var(--pink-200));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            border-color: var(--pink-200);
+        }
+        .service-card:hover::after { opacity: 1; }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--pink-50);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+        .service-card p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .service-list {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            padding: 8px 0;
+            line-height: 1.6;
+        }
+        .service-list li .icon-sm {
+            margin-top: 2px;
+        }
+        .service-price {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--pink-500);
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            letter-spacing: 0.3px;
+        }
+
+        /* ── PROCESS SECTION ── */
+        .process { background: var(--white); }
+        .process-header { text-align: center; margin-bottom: 72px; }
+        .process-header .section-desc { margin: 0 auto; }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pink-200), var(--pink-400), var(--pink-200));
+        }
+        .process-step { text-align: center; position: relative; }
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--pink-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .step-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--pink-500);
+        }
+        .process-step h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .process-step p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ── GROUP ── */
+        .group {
+            background: linear-gradient(160deg, var(--pink-50) 0%, var(--blush) 100%);
+        }
+        .group .container {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .group-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 36px;
+        }
+        .group-feature {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid var(--border);
+        }
+        .group-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--pink-50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .group-feature-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--pink-500);
+        }
+        .group-feature h4 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        .group-feature p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .group-cta-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .group-cta-card .group-cta-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--pink-50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .group-cta-card .group-cta-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--pink-500);
+        }
+        .group-cta-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+        }
+        .group-cta-card p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        /* ── EXPERIENCE ── */
+        .experience { background: var(--white); }
+        .experience-header { text-align: center; margin-bottom: 72px; }
+        .experience-header .section-desc { margin: 0 auto; }
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .exp-item {
+            background: var(--off-white);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .exp-item:hover {
+            border-color: var(--pink-200);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+        }
+        .exp-item-tag {
+            display: inline-block;
+            background: var(--pink-100);
+            color: var(--pink-600);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+        .exp-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .exp-item p {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+            line-height: 1.65;
+        }
+
+        /* ── BANNER QUOTE ── */
+        .banner-quote {
+            background: linear-gradient(160deg, var(--pink-50) 0%, var(--white) 50%, var(--blush) 100%);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+        .banner-quote::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 10rem;
+            color: var(--pink-100);
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            line-height: 1;
+            pointer-events: none;
+        }
+        .banner-quote blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-style: italic;
+            color: var(--text-dark);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        .banner-quote cite {
+            display: block;
+            margin-top: 24px;
+            font-family: 'Inter', sans-serif;
+            font-style: normal;
+            font-size: 0.85rem;
+            color: var(--pink-500);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── MEDIA ── */
+        .media { background: var(--off-white); }
+        .media-header { text-align: center; margin-bottom: 60px; }
+        .media-header .section-desc { margin: 0 auto; }
+        .media-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; }
+        .media-tab {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s;
+            color: var(--text-medium);
+        }
+        .media-tab.active {
+            background: var(--pink-500);
+            color: var(--white);
+            border-color: var(--pink-500);
+        }
+        .media-tab:hover:not(.active) { border-color: var(--pink-300); color: var(--pink-500); }
+        .media-content { display: none; }
+        .media-content.active { display: block; }
+        .media-list { list-style: none; max-width: 800px; margin: 0 auto; }
+        .media-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--white);
+            border-radius: 14px;
+            padding: 20px 28px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+            text-decoration: none;
+            color: inherit;
+        }
+        .media-item:hover {
+            border-color: var(--pink-200);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transform: translateX(4px);
+        }
+        .media-item-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--pink-50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .media-item-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--pink-500);
+        }
+        .media-item-text { flex: 1; }
+        .media-item-text h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .media-item-text span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .media-item-arrow {
+            color: var(--pink-400);
+            font-size: 1.2rem;
+            transition: transform 0.25s;
+        }
+        .media-item:hover .media-item-arrow { transform: translateX(4px); }
+
+        /* ── NERD MANAGEMENT ── */
+        .nerd {
+            background: var(--white);
+            text-align: center;
+        }
+        .nerd-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(160deg, var(--pink-50), var(--blush));
+            border-radius: 24px;
+            padding: 56px 48px;
+        }
+        .nerd-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+        .nerd-card p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .nerd-card .btn-primary { margin-top: 20px; }
+
+        /* ── CONTACT / FOOTER ── */
+        .contact {
+            background: var(--pink-50);
+            padding: 120px 0 60px;
+            color: var(--text-dark);
+        }
+        .contact .container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact .section-label { color: var(--pink-500); }
+        .contact .section-title { color: var(--text-dark); }
+        .contact .section-desc { color: var(--text-medium); }
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+        }
+        .contact-link svg {
+            width: 18px;
+            height: 18px;
+            color: var(--pink-500);
+        }
+        .contact-link:hover {
+            background: var(--white);
+            border-color: var(--pink-300);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+        .contact-form {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+        }
+        .contact-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.25s;
+            outline: none;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: var(--text-light); }
+        .form-group input:focus,
+        .form-group textarea:focus { border-color: var(--pink-400); background: var(--white); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .contact-form .btn-primary { width: 100%; justify-content: center; }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+        .footer-bottom-links a {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        .footer-bottom-links a:hover { color: var(--pink-500); }
+
+        /* ── ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+            .process-steps::before { display: none; }
+        }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            }
+            .nav-links.open { display: flex; }
+            .hero .container { grid-template-columns: 1fr; gap: 40px; }
+            .hero-visual { order: -1; }
+            .hero-card { max-width: 100%; }
+            .about .container { grid-template-columns: 1fr; gap: 40px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .group .container { grid-template-columns: 1fr; gap: 48px; }
+            .group-features { grid-template-columns: 1fr; }
+            .exp-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr; gap: 24px; }
+            .contact .container { grid-template-columns: 1fr; }
+            section { padding: 80px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="navbar">
+    <div class="container">
+        <a href="#" class="nav-logo">Lidiya Borisenko</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#group">Group</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#media">Media</a></li>
+            <li><a href="#contact" class="nav-cta">Book a Session</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">Strategy & Financial Advisor</div>
+            <h1>
+                Your Money, Your Rules.
+                <span>I'll show you how.</span>
+            </h1>
+            <p class="hero-subtitle">
+                From startup strategy to personal finance freedom — I help businesses grow and women take control of their financial lives.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Book a Consulting Session &rarr;</a>
+                <a href="#services" class="btn-outline">Explore Services</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="hero-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pink-500)"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h3>What I'm Doing Now</h3>
+                <p>3+ years helping startups and small companies build sustainable business models and set up processes in volatile markets, working as a C-level operations and product director.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">10+</div>
+                        <div class="hero-stat-label">Years in FinTech</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">3+</div>
+                        <div class="hero-stat-label">Years as COO</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">50+</div>
+                        <div class="hero-stat-label">Clients Helped</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="reveal">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">Researcher, Feminist,<br>Ex-Physicist & Head of Product</h2>
+            <p class="section-desc">
+                With 10 years of experience in FinTech and investments, I'm a mentor at Women in Tech. I work with people from diverse cultures, startups, and corporations. I value diversity and curiosity.
+            </p>
+            <p class="section-desc" style="margin-top: 14px; font-size: 0.95rem;">
+                Based in Belgrade.
+            </p>
+            <div class="about-tags">
+                <span class="about-tag">FinTech</span>
+                <span class="about-tag">Investments</span>
+                <span class="about-tag">Women in Tech</span>
+                <span class="about-tag">Product Strategy</span>
+                <span class="about-tag">Financial Planning</span>
+                <span class="about-tag">Diversity & Inclusion</span>
+            </div>
+        </div>
+        <div class="about-quote reveal">
+            <blockquote>
+                I talk about money in plain language from my expert perspective. I also write about diversity, equality, tech for women, and a bit about management.
+            </blockquote>
+            <cite>Lidiya Borisenko</cite>
+        </div>
+    </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="services-header reveal">
+            <div class="section-label">Services</div>
+            <h2 class="section-title">How I Can Help You</h2>
+            <p class="section-desc">From business strategy to personal finance, I offer tailored solutions for every stage of your journey.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pink-500)"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h3>Fractional COO / Head of Product</h3>
+                <p>I work as a product and operations director with startups and small companies. In just a few hours a week, I can:</p>
+                <ul class="service-list">
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <span>Write a financial model for day-to-day operations or for investors</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        <span>Write a strategy and package it into a pitch</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Help hire a team of finance, project, product, and operations managers</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Set up processes for a team that has grown</span>
+                    </li>
+                </ul>
+                <div class="service-price">Cost determined individually based on scope</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pink-500)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3>Personal Financial Planning</h3>
+                <p>I help people sort out their personal finances. Together we can figure out how to:</p>
+                <ul class="service-list">
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>Not be afraid to count your money</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Negotiate about money with partners, family, or clients</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Build an emergency fund and financial safety</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>Plan for the future — education, retirement, travel, home</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        <span>Choose banking and financial products wisely</span>
+                    </li>
+                </ul>
+                <div class="service-price">First consultation — 22,000 &#8381; &middot; Follow-up — 10,500 &#8381;/hr</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pink-500)"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <h3>Mentorship</h3>
+                <p>Mentorship on "how to do something I don't know what." Together we can figure out:</p>
+                <ul class="service-list">
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>What skills to highlight on your r&eacute;sum&eacute;</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span>How to describe a product to kickstart your own startup</span>
+                    </li>
+                    <li>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>What roles you could pursue in FinTech and finance</span>
+                    </li>
+                </ul>
+                <div class="service-price">10,500 &#8381;/hour &middot; Any convenient currency</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── PROCESS ─── -->
+<section class="process">
+    <div class="container">
+        <div class="process-header reveal">
+            <div class="section-label">How It Works</div>
+            <h2 class="section-title">Simple, Transparent Process</h2>
+            <p class="section-desc">From first contact to lasting results — here's what to expect.</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step reveal">
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </div>
+                <h4>Reach Out</h4>
+                <p>Fill out a consultation brief and I'll review your needs.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <h4>Preparation</h4>
+                <p>I send you a questionnaire and prepare for our session.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <h4>Session</h4>
+                <p>One-hour call where I propose solutions, share materials, and answer your questions.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h4>Follow-up</h4>
+                <p>Spreadsheet with calculations, recording &amp; transcript, written notes, and 2 weeks of chat support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── GROUP ─── -->
+<section class="group" id="group">
+    <div class="container">
+        <div class="reveal">
+            <div class="section-label">Group Program</div>
+            <h2 class="section-title">Personal Finance<br>for Women</h2>
+            <p class="section-desc">
+                A group intensive of six meetings where we look at personal finances as a project. We adapt the program based on the requests of each group.
+            </p>
+            <div class="group-features">
+                <div class="group-feature">
+                    <div class="group-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <h4>6 Meetings</h4>
+                    <p>Structured intensive format covering all aspects of personal finance.</p>
+                </div>
+                <div class="group-feature">
+                    <div class="group-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h4>Personalized</h4>
+                    <p>We choose examples and products based on each group's needs.</p>
+                </div>
+                <div class="group-feature">
+                    <div class="group-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h4>Your Control</h4>
+                    <p>Plenty of freedom and control — only you know what works best for you.</p>
+                </div>
+                <div class="group-feature">
+                    <div class="group-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h4>Community</h4>
+                    <p>Long-term support and shared learning with like-minded women.</p>
+                </div>
+            </div>
+        </div>
+        <div class="group-cta-card reveal">
+            <div class="group-cta-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>Ready to Take Charge of Your Finances?</h3>
+            <p>Join the next group and transform your relationship with money. Because only you know what works best for you right now.</p>
+            <a href="#contact" class="btn-primary">Learn More About the Group &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- ─── QUOTE BANNER ─── -->
+<section class="banner-quote">
+    <div class="container reveal">
+        <blockquote>
+            &ldquo;I worked in investment banking for many years and I talk about money in plain language from my expert perspective.&rdquo;
+        </blockquote>
+        <cite>Lidiya Borisenko</cite>
+    </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section class="experience" id="experience">
+    <div class="container">
+        <div class="experience-header reveal">
+            <div class="section-label">Experience & Projects</div>
+            <h2 class="section-title">Track Record</h2>
+            <p class="section-desc">A selection of projects and achievements across industries and markets.</p>
+        </div>
+        <div class="exp-grid">
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">Finance</span>
+                <h4>SPB Exchange Index Business</h4>
+                <p>Launched an index-based business on the SPB Exchange, packaging the product for IPO and global markets.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">Data Strategy</span>
+                <h4>Moscow Exchange Group</h4>
+                <p>Designed and implemented a data management strategy at the Moscow Exchange group.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">FemTech</span>
+                <h4>Central Asia FemTech Meetups</h4>
+                <p>Organized and hosted the first FemTech meetups in Central Asia — Tashkent, Astana, and Bishkek — launching discussions about women's health technologies.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">Startup</span>
+                <h4>Berkeley SKYDECK Startup</h4>
+                <p>Created a B2B product strategy and financial model that secured a funding round providing over 3 years of runway.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">FinTech</span>
+                <h4>Crowdlending Platform</h4>
+                <p>Developed the strategy and vision for a crowdlending platform, figuring out how to attract $500,000 in liquidity.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">Product Design</span>
+                <h4>Design Studio COO</h4>
+                <p>Set up financial processes and analytics as COO, helping navigate crises and maintain profitability regardless of downturns.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">Banking</span>
+                <h4>Alfa Bank Transformation</h4>
+                <p>Assembled Agile teams and launched a transformation program in Alfa Bank's investment business.</p>
+            </div>
+            <div class="exp-item reveal">
+                <span class="exp-item-tag">Education</span>
+                <h4>Central Bank & HSE University</h4>
+                <p>Taught the Central Bank and HSE University students to evaluate bonds.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── MEDIA ─── -->
+<section class="media" id="media">
+    <div class="container">
+        <div class="media-header reveal">
+            <div class="section-label">Media & Publications</div>
+            <h2 class="section-title">Read & Listen</h2>
+            <p class="section-desc">Articles, podcasts, and media appearances on finance, tech, and diversity.</p>
+        </div>
+        <div class="media-tabs reveal">
+            <button class="media-tab active" data-tab="read">Read</button>
+            <button class="media-tab" data-tab="listen">Listen</button>
+        </div>
+        <div class="media-content active" id="read">
+            <ul class="media-list">
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>How do technologies change women's health?</h4>
+                        <span>Manshuq &middot; SpaceduckFemTech</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Pravila Zhizni — Personal Interview</h4>
+                        <span>Pravila Zhizni Magazine</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Gender inequality in artificial intelligence</h4>
+                        <span>NES Guru</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>"Smart" processing of financial data</h4>
+                        <span>AI Russia</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Can financial marketers trick you?</h4>
+                        <span>Interactive Quiz</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+            </ul>
+        </div>
+        <div class="media-content" id="listen">
+            <ul class="media-list">
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Finances at 40+: how to prepare for retirement</h4>
+                        <span>Content Podcast &middot; Season 3, Episode 3</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>On metrics, business &amp; design studio</h4>
+                        <span>Season 1, Episode 23</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Finance, trends and FemTech meetups in Central Asia</h4>
+                        <span>Women in Tech</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Money talks — money as taboo, metaphor and plot for fairy tales</h4>
+                        <span>Pokazhi Yazyk</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>Personal money: how to manage your budget honestly</h4>
+                        <span>Women in Tech</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+                <li><a class="media-item" href="#">
+                    <div class="media-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <div class="media-item-text">
+                        <h4>How to justify a fair and comfortable price for your work</h4>
+                        <span>Nerd Management</span>
+                    </div>
+                    <div class="media-item-arrow">&rarr;</div>
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ─── NERD MANAGEMENT ─── -->
+<section class="nerd">
+    <div class="container">
+        <div class="nerd-card reveal">
+            <h3>Nerd Management</h3>
+            <p>
+                I write on my channel about what personally interests me. I post memes, explain concepts from the world of finance, and comment on economic news.
+            </p>
+            <p>
+                I also write about diversity, equality, tech for women, and a bit about management.
+            </p>
+            <a href="#" class="btn-primary">Follow the Channel &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="reveal">
+            <div class="section-label">Get in Touch</div>
+            <h2 class="section-title">Let's Work Together</h2>
+            <p class="section-desc">
+                Whether you need business strategy guidance or personal financial planning, I'm here to help you navigate your next step.
+            </p>
+            <div class="contact-links">
+                <a href="https://www.instagram.com/adilialab" class="contact-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                </a>
+                <a href="https://www.linkedin.com" class="contact-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    LinkedIn
+                </a>
+                <a href="#" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Telegram
+                </a>
+            </div>
+        </div>
+        <div class="contact-form reveal">
+            <h3>Send a Message</h3>
+            <div class="form-group">
+                <input type="text" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Email address">
+            </div>
+            <div class="form-group">
+                <textarea placeholder="Tell me about your project or question..."></textarea>
+            </div>
+            <button class="btn-primary">Send Message &rarr;</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Lidiya Borisenko. All rights reserved.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Public Offer</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Legal Information</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    document.querySelectorAll('.media-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.media-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.media-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
